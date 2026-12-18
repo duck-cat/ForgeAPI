@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Mock Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>ForgeAPI <small>v1.1</small></h1><span>Record · Inspect · Override</span>
+        </div>
+        <div id="state">Disconnected</div>
+    </header>
+    <nav><button id="start">● Start recording</button><button id="stop">Stop</button><button id="mock">Enable
+            mocking</button><button id="detach">Disconnect</button><button id="clear">Clear recording</button><button
+            id="export">Export mocks</button><label class="button">Import<input id="import" type="file"
+                accept=".json,application/json" hidden></label></nav>
+    <p id="notice" role="status">Select Start recording to attach to the original tab.</p>
+    <main>
+        <section>
+            <div class="tabs"><button id="recordTab" aria-pressed="true">Recorded APIs <span
+                        id="recordCount">0</span></button><button id="savedTab" aria-pressed="false">Saved mocks <span
+                        id="mockCount">0</span></button></div>
+            <input id="search" placeholder="Search URL, method, status or request body" aria-label="Search APIs">
+            <div class="bulk"><label class="select-all"><input type="checkbox" id="all"> Select visible</label><span
+                    id="selectionCount">0 selected</span><button id="clearSelection"
+                    class="link-button">Clear</button><button id="bulkAction" disabled>Add selected to mocks</button>
+            </div>
+            <div id="list"></div>
+        </section>
+        <article>
+            <h2 id="heading">API details</h2>
+            <p id="url">Select an API to inspect its request and response.</p>
+            <div id="editor" hidden>
+                <div class="fields"><label>HTTP method<input id="method"></label><label>Status code<input id="status"
+                            type="number" min="200" max="599"></label><label>Status text<input id="statusText"></label>
+                </div>
+                <label>Match URL<input id="matchUrl"></label>
+                <div class="match-panel">
+                    <h3>Request matching</h3>
+                    <label>Match criteria<select id="matchBody">
+                            <option value="exact">URL + method + request body</option>
+                            <option value="any">URL + method only (any body)</option>
+                        </select></label>
+                    <div id="requestBodyPanel"><label>Match request body<textarea id="requestBody" rows="5"
+                                spellcheck="false"
+                                placeholder="Leave empty for requests without a body"></textarea></label>
+                        <p class="hint">JSON formatting and object key order are ignored. Array order and non-JSON text
+                            must match exactly.</p><button id="formatRequest" type="button">Format request JSON</button>
+                    </div>
+                    <p id="bodyWarning" class="warning" hidden>The recorded request body could not be read. Enter it
+                        manually or explicitly choose URL + method only.</p>
+                </div>
+                <label>Response body<textarea id="body" rows="10" spellcheck="false"></textarea></label><button
+                    id="format">Format JSON</button>
+                <label>Response headers (JSON array)<textarea id="headers" rows="6"
+                        spellcheck="false"></textarea></label>
+                <details>
+                    <summary>Original request headers and payload</summary>
+                    <pre id="request"></pre>
+                </details>
+                <div class="actions"><button id="save">Save to mock list</button><label><input type="checkbox"
+                            id="enabled" checked> Rule enabled</label><button id="remove" class="danger">Delete
+                        mock</button></div>
+            </div>
+        </article>
+    </main>
+    <script src="matching.js"></script>
+    <script src="studio.js"></script>
+</body>
+
+</html>
