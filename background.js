@@ -34,6 +34,9 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
         return next;
       });
     }
+    if (m.type === 'globalUpdate') {
+      await updateMocks(() => m.rules);
+    }
     if (m.type === 'delete') {
       const ids = new Set(m.ids);
       await updateMocks(current => current.filter(r => !ids.has(r.id)));
